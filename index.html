@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Çatalçam Yazlık - Konum</title>
+
+  <script>
+    window.onload = function () {
+      const lat = "41.398800";
+      const lng = "36.153934";
+
+      const googleMaps =
+        "https://www.google.com/maps/search/?api=1&query=" + lat + "%2C" + lng;
+
+      const appleMaps =
+        "https://maps.apple.com/?ll=" + lat + "," + lng + "&q=%C3%87atal%C3%A7am%20Yazl%C4%B1k";
+
+      const isApple = /iPhone|iPad|iPod/i.test(navigator.userAgent);
+
+      if (isApple) {
+        window.location.replace(appleMaps);
+      } else {
+        window.location.replace(googleMaps);
+      }
+    };
+  </script>
+</head>
+
+<body>
+  <h2>Çatalçam Yazlık</h2>
+  <p>Konum açılıyor...</p>
+</body>
+</html>
